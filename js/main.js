@@ -1,39 +1,51 @@
+// Mobile menu
 const navToggle = document.querySelector('.nav-toggle');
 const siteNav = document.querySelector('.site-nav');
 if (navToggle && siteNav) {
   navToggle.addEventListener('click', () => {
-    const isOpen = siteNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
+    const open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? 'Close' : 'Menu';
   });
   siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     siteNav.classList.remove('open');
     navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.textContent = 'Menu';
   }));
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Bold my name in author lists
+document.querySelectorAll('.pub-item .authors').forEach(el => {
+  el.innerHTML = el.innerHTML.replace(/Karki, S\./g, '<strong>Karki, S.</strong>');
+});
 
+// Publication filter + search
 const filterButtons = document.querySelectorAll('.filter');
 const pubItems = document.querySelectorAll('.pub-item');
+const pubGroups = document.querySelectorAll('.pub-group');
 const searchInput = document.getElementById('pubSearch');
+const noResults = document.querySelector('.no-results');
 let activeFilter = 'all';
 
-function filterPublications(){
-  const query = (searchInput?.value || '').toLowerCase().trim();
+function filterPublications() {
+  const q = (searchInput?.value || '').toLowerCase().trim();
+  let shown = 0;
   pubItems.forEach(item => {
-    const type = item.dataset.type || '';
-    const haystack = (item.textContent + ' ' + (item.dataset.keywords || '') + ' ' + (item.dataset.year || '')).toLowerCase();
-    const matchesFilter = activeFilter === 'all' || type.includes(activeFilter);
-    const matchesSearch = !query || haystack.includes(query);
-    item.classList.toggle('hide', !(matchesFilter && matchesSearch));
+    const okType = activeFilter === 'all' || item.dataset.type === activeFilter;
+    const okText = !q || item.textContent.toLowerCase().includes(q);
+    item.hidden = !(okType && okText);
+    if (!item.hidden) shown++;
   });
+  // Hide a group heading (and its list) when nothing in it is visible
+  pubGroups.forEach(h => {
+    const list = h.nextElementSibling;
+    const any = list && [...list.children].some(li => !li.hidden);
+    h.hidden = !any;
+    if (list) list.hidden = !any;
+  });
+  if (noResults) noResults.hidden = shown > 0;
 }
 
 filterButtons.forEach(btn => btn.addEventListener('click', () => {
@@ -42,83 +54,47 @@ filterButtons.forEach(btn => btn.addEventListener('click', () => {
   activeFilter = btn.dataset.filter;
   filterPublications();
 }));
-if (searchInput) searchInput.addEventListener('input', filterPublications);
+searchInput?.addEventListener('input', filterPublications);
 
+// Copy an APA-style citation
 document.querySelectorAll('.copy-cite').forEach(button => {
   button.addEventListener('click', async () => {
-    const pub = button.closest('.pub-item');
-    const citation = pub ? pub.querySelector('p')?.innerText + ' ' + pub.querySelector('h3')?.innerText : '';
+    const item = button.closest('.pub-item');
+    const authors = item.querySelector('.authors')?.innerText || '';
+    const year = item.querySelector('.year')?.innerText || '';
+    const title = item.querySelector('.title')?.innerText || '';
+    const venue = item.querySelector('.venue')?.innerText || '';
+    const link = item.querySelector('.actions a')?.href || '';
+    const cite = `${authors} (${year}). ${title}. ${venue} ${link}`.replace(/\s+/g, ' ').trim();
     try {
-      await navigator.clipboard.writeText(citation.trim());
-      const original = button.textContent;
+      await navigator.clipboard.writeText(cite);
       button.textContent = 'Copied';
-      setTimeout(() => button.textContent = original, 1300);
     } catch (e) {
-      button.textContent = 'Select citation manually';
+      button.textContent = 'Copy failed';
     }
+    setTimeout(() => { button.textContent = 'Copy citation'; }, 1500);
   });
 });
 
-// Auto-rotating project image sliders
-const projectSliders = document.querySelectorAll('[data-slider]');
-projectSliders.forEach((slider, sliderIndex) => {
-  const slides = Array.from(slider.querySelectorAll('.project-slide'));
-  const dots = Array.from(slider.querySelectorAll('.slider-dots span'));
-  if (slides.length <= 1) return;
-  let current = 0;
-  const showSlide = (index) => {
-    slides[current].classList.remove('active');
-    if (dots[current]) dots[current].classList.remove('active');
-    current = index;
-    slides[current].classList.add('active');
-    if (dots[current]) dots[current].classList.add('active');
-  };
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => showSlide(index));
-  });
-  setInterval(() => {
-    showSlide((current + 1) % slides.length);
-  }, 5000);
-});
-
-
-// Click-to-zoom for research/project/gallery images. Esc or backdrop click closes.
+// Click a figure to enlarge it; Esc or click outside to close
 (() => {
-  const zoomableSelector = '.research-image, .project-slide, .gallery-image, .project-image';
-  const lightbox = document.createElement('div');
-  lightbox.className = 'image-lightbox';
-  lightbox.setAttribute('role', 'dialog');
-  lightbox.setAttribute('aria-modal', 'true');
-  lightbox.innerHTML = '<button type="button" aria-label="Close enlarged image">&times;</button><img alt="">';
-  document.body.appendChild(lightbox);
+  const box = document.createElement('div');
+  box.className = 'image-lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.innerHTML = '<button type="button" aria-label="Close">Close</button><img alt="">';
+  document.body.appendChild(box);
+  const big = box.querySelector('img');
+  const close = () => { box.classList.remove('open'); big.removeAttribute('src'); };
 
-  const lightboxImg = lightbox.querySelector('img');
-  const closeButton = lightbox.querySelector('button');
-
-  const closeLightbox = () => {
-    lightbox.classList.remove('open');
-    lightboxImg.removeAttribute('src');
-    lightboxImg.alt = '';
-  };
-
-  document.querySelectorAll(zoomableSelector).forEach((img) => {
-    img.addEventListener('click', (event) => {
-      // Only open the currently visible slide in sliders.
-      if (img.classList.contains('project-slide') && !img.classList.contains('active')) return;
-      event.preventDefault();
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt || 'Project image';
-      lightbox.classList.add('open');
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      box.classList.add('open');
     });
   });
-
-  closeButton.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && lightbox.classList.contains('open')) {
-      closeLightbox();
-    }
-  });
+  box.querySelector('button').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
