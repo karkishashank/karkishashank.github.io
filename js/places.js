@@ -1,0 +1,82 @@
+// Places I have been. Edit these lists to update the map on the home page.
+// Coordinates are [longitude, latitude].
+
+window.PLACES = {
+  // US states I have visited (exact names, as on a US map)
+  states: [
+    "Alabama", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
+    "Florida", "Georgia", "Idaho", "Illinois", "Kentucky", "Louisiana",
+    "Maryland", "Massachusetts", "Michigan", "Mississippi", "Montana", "Nevada",
+    "New Jersey", "New York", "North Carolina", "Oklahoma", "Pennsylvania",
+    "South Carolina", "Tennessee", "Texas", "Utah", "Virginia", "West Virginia",
+    "Wyoming"
+  ],
+  // Also shaded on the map, but not counted as a state
+  extra: ["District of Columbia"],
+
+  // US national parks. Set visited: true for the ones I have been to.
+  parks: [
+    { name: "Acadia", at: [-68.21, 44.35] },
+    { name: "Arches", at: [-109.57, 38.68] },
+    { name: "Badlands", at: [-102.5, 43.75] },
+    { name: "Big Bend", at: [-103.25, 29.25] },
+    { name: "Biscayne", at: [-80.08, 25.65] },
+    { name: "Black Canyon of the Gunnison", at: [-107.72, 38.57] },
+    { name: "Bryce Canyon", at: [-112.18, 37.57] },
+    { name: "Canyonlands", at: [-109.93, 38.2] },
+    { name: "Capitol Reef", at: [-111.17, 38.2] },
+    { name: "Carlsbad Caverns", at: [-104.44, 32.17] },
+    { name: "Channel Islands", at: [-119.42, 34.01] },
+    { name: "Congaree", at: [-80.78, 33.78] },
+    { name: "Crater Lake", at: [-122.1, 42.94] },
+    { name: "Cuyahoga Valley", at: [-81.55, 41.24] },
+    { name: "Death Valley", at: [-116.82, 36.24] },
+    { name: "Denali", at: [-150.5, 63.33] },
+    { name: "Dry Tortugas", at: [-82.87, 24.63] },
+    { name: "Everglades", at: [-80.93, 25.32] },
+    { name: "Gates of the Arctic", at: [-153.3, 67.78] },
+    { name: "Gateway Arch", at: [-90.19, 38.63] },
+    { name: "Glacier", at: [-114.0, 48.8] },
+    { name: "Glacier Bay", at: [-137.0, 58.5] },
+    { name: "Grand Canyon", at: [-112.14, 36.06], visited: true },
+    { name: "Grand Teton", at: [-110.8, 43.73], visited: true },
+    { name: "Great Basin", at: [-114.3, 38.98] },
+    { name: "Great Sand Dunes", at: [-105.51, 37.73] },
+    { name: "Great Smoky Mountains", at: [-83.53, 35.68], visited: true },
+    { name: "Guadalupe Mountains", at: [-104.87, 31.92] },
+    { name: "Haleakalā", at: [-156.17, 20.72] },
+    { name: "Hawaiʻi Volcanoes", at: [-155.2, 19.38] },
+    { name: "Hot Springs", at: [-93.05, 34.51] },
+    { name: "Indiana Dunes", at: [-87.05, 41.65] },
+    { name: "Isle Royale", at: [-88.55, 48.1] },
+    { name: "Joshua Tree", at: [-115.9, 33.79] },
+    { name: "Katmai", at: [-155.0, 58.5] },
+    { name: "Kenai Fjords", at: [-149.65, 59.92] },
+    { name: "Kings Canyon", at: [-118.55, 36.8] },
+    { name: "Kobuk Valley", at: [-159.28, 67.55] },
+    { name: "Lake Clark", at: [-153.42, 60.97] },
+    { name: "Lassen Volcanic", at: [-121.51, 40.49] },
+    { name: "Mammoth Cave", at: [-86.1, 37.18] },
+    { name: "Mesa Verde", at: [-108.49, 37.18] },
+    { name: "Mount Rainier", at: [-121.75, 46.85] },
+    { name: "New River Gorge", at: [-81.08, 38.07], visited: true },
+    { name: "North Cascades", at: [-121.2, 48.7] },
+    { name: "Olympic", at: [-123.5, 47.97] },
+    { name: "Petrified Forest", at: [-109.78, 35.07] },
+    { name: "Pinnacles", at: [-121.16, 36.48] },
+    { name: "Redwood", at: [-124.0, 41.3] },
+    { name: "Rocky Mountain", at: [-105.58, 40.4], visited: true },
+    { name: "Saguaro", at: [-110.5, 32.25] },
+    { name: "Sequoia", at: [-118.68, 36.43] },
+    { name: "Shenandoah", at: [-78.35, 38.53], visited: true },
+    { name: "Theodore Roosevelt", at: [-103.45, 46.97] },
+    { name: "Voyageurs", at: [-92.88, 48.5] },
+    { name: "White Sands", at: [-106.17, 32.78] },
+    { name: "Wind Cave", at: [-103.48, 43.57] },
+    { name: "Wrangell–St. Elias", at: [-142.0, 61.0] },
+    { name: "Yellowstone", at: [-110.5, 44.6], visited: true },
+    { name: "Yosemite", at: [-119.5, 37.83] },
+    { name: "Zion", at: [-113.05, 37.3] }
+  ]
+  // (American Samoa and Virgin Islands national parks are not drawn on this map.)
+};

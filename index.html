@@ -22,6 +22,8 @@
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#places">Places</a>
         <a href="#contact">Contact</a>
         <a href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
       </nav>
@@ -37,10 +39,11 @@
           <img src="images/profile.png" alt="Portrait of Shashank Karki" />
         </figure>
         <div class="intro-text">
-          <h1>Hi, I'm Shashank.</h1>
-          <p class="lede">I'm a Ph.D. candidate in Geospatial and Environmental Analysis at Virginia Tech, advised by <a href="https://geography.vt.edu/people/oliver.html" target="_blank" rel="noopener">Robert Oliver</a> and <a href="https://www.junghwankim.org/" target="_blank" rel="noopener">Junghwan Kim</a>. At the same time, I'm completing an M.Eng. in Computer Science.</p>
-          <p>My dissertation asks how AI is entering the way cities get planned: what it can actually do on a planning task, what the research says, and how planners use it day to day. More broadly, I study how people experience cities. Some of the questions I keep coming back to: what makes a street feel safe and pleasant to walk on? Can someone without a car reach a dentist or an eye doctor by bus? When we walk past a park, do we actually look at the trees? To answer them I use street-view imagery, visual language models, transit data, wearable eye-trackers and lidar.</p>
-          <p>Before Virginia Tech, I trained as a geomatics engineer at Kathmandu University and worked in Nepal on drone surveys and on GeoNode Nepal, an open spatial data repository.</p>
+          <h1>Hi, I am Shashank.</h1>
+          <p class="lede">I am a Ph.D. candidate in Geospatial and Environmental Analysis at Virginia Tech, advised by <a href="https://geography.vt.edu/people/oliver.html" target="_blank" rel="noopener">Robert Oliver</a> and <a href="https://www.junghwankim.org/" target="_blank" rel="noopener">Junghwan Kim</a>. At the same time, I am completing an M.Eng. in Computer Science.</p>
+          <p>My dissertation asks how AI is entering the way cities get planned: what it can actually do on a planning task, how research has used it, whether it can take on part of research itself, and how planners use it day to day. More broadly, I study how people experience cities. Some of the questions I keep coming back to: what makes a street feel safe and pleasant to walk on? Can someone without a car reach a dentist or an eye doctor by bus? When we walk past a park, do we actually look at the trees? To answer them I use street-view imagery, visual language models, transit data, wearable eye-trackers and lidar.</p>
+          <p>I am originally from Nepal. I trained as a geomatics engineer at Kathmandu University, where I later led survey field camps, and worked on drone surveys and on GeoNode Nepal, an open spatial data repository, before coming to Virginia Tech.</p>
+          <p class="status-note">I expect to finish my Ph.D. in 2028 and am looking for <strong>postdoctoral and faculty positions</strong>. If you think I could be a good fit, I would be glad to hear from you.</p>
           <ul class="contact-row">
             <li><a href="mailto:shashankkarki@vt.edu">shashankkarki@vt.edu</a></li>
             <li><a href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
@@ -59,6 +62,7 @@
           <li><time>Sep 2026</time><span>Our eye-tracking study on how people actually look at urban greenery while walking and driving is out in <em>Urban Forestry &amp; Urban Greening</em>. <a href="https://doi.org/10.1016/j.ufug.2026.129675" target="_blank" rel="noopener">Read it</a></span></li>
           <li><time>Mar 2026</time><span>Presented our systematic review of generative AI in spatial and built-environment planning at the AAG Annual Meeting in San Francisco.</span></li>
           <li><time>Jan 2026</time><span>Our paper on driving and public-transit access to oral health care in Virginia came out in <em>The Journal of the American Dental Association</em>. <a href="https://doi.org/10.1016/j.adaj.2025.09.003" target="_blank" rel="noopener">Read it</a></span></li>
+          <li><time>Nov 2025</time><span>Gave a guest lecture on my AI-driven walkability framework in Geospatial Analysis of Mobility (GEOG 4304/5304) at Virginia Tech.</span></li>
           <li><time>Sep 2025</time><span>New paper in <em>Remote Sensing</em> using lidar to detect chance encounters in shared indoor spaces. <a href="https://doi.org/10.3390/rs17183236" target="_blank" rel="noopener">Read it</a></span></li>
           <li><time>May 2025</time><span>Talked about GeoAI and walkable cities at the CGA conference on the Geography of Digital Twins at Harvard.</span></li>
           <li><time>May 2025</time><span>Presented "Eyes on Transit," on access to eye care by bus in Virginia, at Carilion Research Day in Roanoke.</span></li>
@@ -71,7 +75,6 @@
       <div class="container">
         <header class="section-head">
           <h2>What I work on</h2>
-          <p>Click any figure to see it larger.</p>
         </header>
 
         <!-- Dissertation -->
@@ -79,37 +82,46 @@
           <div class="dissertation-intro">
             <p class="kicker">My dissertation</p>
             <h3>How does AI enter the planning workflow?</h3>
-            <p>Planners are starting to use AI to assess streets, sort through research and draft ideas. My dissertation looks at that shift from three angles: what AI can do with a real planning task, what the research so far says, and what happens when planners actually use these tools in their day-to-day work.</p>
+            <p>Planners are starting to use AI to assess streets, sort through research and draft ideas. My dissertation looks at that shift in four parts: whether AI can do a real planning task, how academic research has used AI in planning, whether AI can take on part of the research process itself, and when and how AI actually enters planners' day-to-day work.</p>
           </div>
           <ol class="chapters">
             <li>
-              <span class="ch">Chapter 1</span>
+              <img class="chapter-thumb zoomable" src="images/ch1-walkability.svg" alt="Drawing of the method: street images from a car-mounted GoPro are rated by AI, edited with Firefly, then rated by people and compared with the AI" loading="lazy" />
               <div>
-                <h4>AI on a real planning task: walkability</h4>
-                <p>I use visual language models to read street-view images the way a pedestrian might. They flag problems like missing sidewalks or unsafe crossings, and then generate images of what an improved street could look like. People then check whether the model's judgments match their own.</p>
+                <span class="ch">Chapter 1</span>
+                <h4>Using AI to evaluate walkability</h4>
+                <p>We mounted a GoPro on a car and collected street images around Blacksburg. Using the OpenAI API, AI models rated each image for safety, accessibility and infrastructure. We compared several models, including GPT-4o and GPT-4o mini, and found that models given spatial context performed best. We then used Adobe Firefly to edit the images to show possible improvements, and asked people to rate the same images so we could compare their judgments with the AI's.</p>
                 <p class="links"><a href="https://aag.secure-platform.com/aag2025/gallery/rounds/131/details/83357" target="_blank" rel="noopener">AAG 2025 abstract</a> <span class="muted">Paper under review</span></p>
               </div>
             </li>
             <li>
-              <span class="ch">Chapter 2</span>
+              <img class="chapter-thumb zoomable" src="images/ch2-review.svg" alt="Drawing of a stack of research papers under a magnifying glass, next to a bar chart" loading="lazy" />
               <div>
-                <h4>What the research says: a systematic review</h4>
-                <p>A review of how generative AI is being used in urban and spatial planning: the methods, the data it relies on, and whether it reasons well about space. Alongside it I built a living literature review that keeps the review current as new papers come out, with a human evaluator checking its work.</p>
-                <p class="links"><span class="muted">Systematic review under review · living review in progress</span></p>
+                <span class="ch">Chapter 2</span>
+                <h4>How academic research has used AI in planning</h4>
+                <p>A systematic review of how generative AI has been used in urban and spatial planning research: the methods, the data it relies on, and whether it reasons well about space.</p>
+                <p class="links"><span class="muted">Paper under review</span></p>
               </div>
             </li>
             <li>
-              <span class="ch">Chapter 3</span>
+              <img class="chapter-thumb zoomable" src="images/ch3-living-review.svg" alt="Drawing of the method: the Chapter 2 papers are screened by AI and by me, the judgments are compared, and a review tool is built" loading="lazy" />
               <div>
-                <h4>AI in practice: an ethnographic study of planners</h4>
-                <p>Fieldwork with planning practitioners on how they interpret, use, resist and govern AI tools in their everyday work.</p>
+                <span class="ch">Chapter 3</span>
+                <h4>Can AI stand in for the literature review?</h4>
+                <p>I had AI screen every paper I had reviewed by hand for Chapter 2, using the OpenAI API, and compared its judgments with mine paper by paper. I also built an agentic AI–based living literature review tool (not public yet), so the same process can support future reviews. Together these test whether AI systems can stand in for parts of the traditional review process.</p>
+                <p class="links"><span class="muted">In preparation</span></p>
+              </div>
+            </li>
+            <li>
+              <img class="chapter-thumb zoomable" src="images/ch4-ethnography.svg" alt="Drawing of shadowing a planner at a regional office, where AI output is accepted, modified or rejected, shaped by person and environment" loading="lazy" />
+              <div>
+                <span class="ch">Chapter 4</span>
+                <h4>When and how AI enters planners' work</h4>
+                <p>A shadowing study at the Roanoke Valley-Alleghany Regional Commission (RVARC). I spent time with planners in their office to understand when AI enters their workflow, when its output is accepted, modified or rejected, and how the fit between each person and their work environment shapes those choices, drawing on Shalini Misra's person–environment framework.</p>
                 <p class="links"><span class="muted">In progress</span></p>
               </div>
             </li>
           </ol>
-          <figure class="dissertation-figure">
-            <img class="zoomable" src="images/planning-ai.jpg" alt="Diagram of research themes on AI in planning" loading="lazy" />
-          </figure>
         </div>
 
         <h3 class="subhead">Other projects</h3>
@@ -118,9 +130,9 @@
           <img class="zoomable" src="images/walkability.jpg" alt="Diagram of the AI walkability assessment workflow" loading="lazy" />
           <div>
             <h3>Which AI image editor makes the most believable street redesign?</h3>
-            <p>This grew out of Chapter 1. I'm benchmarking AI image editors (Qwen, LongCat and FLUX Kontext) on editing street scenes. Each edit is scored two ways: by human evaluators, and by an AI model acting as the judge. That lets me test how far an AI judge can be trusted to stand in for people.</p>
+            <p>This grew out of Chapter 1. I am benchmarking AI image editors (Qwen, LongCat and FLUX Kontext) on editing street scenes. Each edit is scored two ways: by human evaluators, and by an AI model acting as the judge. That lets me test how far an AI judge can be trusted to stand in for people.</p>
             <p class="meta">Image editing models · human evaluation · AI-as-a-judge</p>
-            <p class="links"><span class="muted">In progress</span></p>
+            <p class="links"><span class="muted">Paper in preparation</span></p>
           </div>
         </article>
 
@@ -145,21 +157,22 @@
         </article>
 
         <article class="project">
-          <img class="zoomable" src="images/project-lidar.jpg" alt="Lidar-based tracking of human movement indoors" loading="lazy" />
+          <img class="zoomable" src="images/lidar-workflow.svg" alt="Workflow drawing: eleven ceiling lidar sensors, point cloud turned into rasters, three detection methods compared (deep learning F1 0.88, Percept 0.61, OpenCV 0.58), and movement density maps" loading="lazy" />
           <div>
             <h3>How do people move through a building?</h3>
-            <p>For my master's thesis I used 11 ceiling-mounted lidar sensors in a mixed-use building at Virginia Tech to track how people move through shared spaces. Lidar doesn't record faces, which protects people's privacy. I compared deep learning, OpenCV and commercial tracking software for turning that data into a living "digital twin" of the building.</p>
+            <p>For my master's thesis I used 11 ceiling-mounted lidar sensors in a mixed-use building at Virginia Tech to track how people move through shared spaces. Lidar does not record faces, which protects people's privacy. I compared deep learning, OpenCV and commercial tracking software for turning that data into a living "digital twin" of the building.</p>
             <p class="meta">Terrestrial lidar · object detection · digital twins</p>
             <p class="links"><a href="https://hdl.handle.net/10919/119239" target="_blank" rel="noopener">M.S. thesis</a> <a href="https://doi.org/10.3390/rs16183453" target="_blank" rel="noopener">Remote Sensing 2024</a> <a href="https://doi.org/10.3390/rs17183236" target="_blank" rel="noopener">Remote Sensing 2025</a></p>
           </div>
         </article>
 
-        <article class="project meng">
-          <div class="meng-badge"><span>M.Eng.<br />Computer Science</span></div>
+        <article class="project meng" id="maritime">
+          <img class="zoomable" src="images/maritime-console.jpg" alt="Screenshot of the Maritime tasking console: predicted search areas for a detected vessel near San Francisco, vessel details, and the operator approval step" loading="lazy" />
           <div>
-            <h3>Maritime console</h3>
-            <p>My project for the M.Eng. in Computer Science &amp; Applications at Virginia Tech, which I'm completing alongside the Ph.D.</p>
-            <p class="meta">M.Eng. project · Virginia Tech Computer Science</p>
+            <p class="kicker">M.Eng. project · Computer Science</p>
+            <h3>Maritime tasking console</h3>
+            <p>A web console that takes a synthetic aperture radar (SAR) satellite image and runs it through a full pipeline: it detects vessels, estimates their heading and speed, predicts where they will go next, works out when a satellite can see them again, and drafts a collection request. A human operator reviews what it found and approves the order before anything is sent.</p>
+            <p class="meta">SAR imagery · vessel detection · trajectory prediction · satellite access and tasking · human-in-the-loop</p>
           </div>
         </article>
       </div>
@@ -188,9 +201,9 @@
           <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">Generative AI for urban and spatial planning: A systematic review of methods, data practices, and spatial reasoning</p><p class="authors">Karki, S., Kim, J., Hankey, S., Ye, X., &amp; Oliver, R.</p><p class="venue"><span class="tag">Under review</span></p></div></li>
           <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">An AI-driven framework for enhancing urban walkability using image analysis, augmentation, and community-centric improvements</p><p class="authors">Karki, S., Kim, J., Oliver, R., &amp; Jang, K. M.</p><p class="venue"><span class="tag">Under review</span></p></div></li>
           <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">Shifts in dental service areas following Medicaid policy change: A statewide analysis of Virginia Medicaid claims</p><p class="authors">Wang, C., Karki, S., &amp; Zhang, M.</p><p class="venue"><span class="tag">In preparation</span></p></div></li>
-          <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">How planners use AI in practice: An ethnographic study <span class="muted">(working title)</span></p><p class="authors">Karki, S. Dissertation Chapter 3.</p><p class="venue"><span class="tag">In progress</span></p></div></li>
-          <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">Benchmarking AI image editors for street redesign with human evaluation and AI-as-a-judge <span class="muted">(working title)</span></p><p class="authors">Compares Qwen, LongCat and FLUX Kontext.</p><p class="venue"><span class="tag">In progress</span></p></div></li>
-          <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">A living literature review of generative AI in planning, with human evaluation <span class="muted">(working title)</span></p><p class="authors">Companion to the systematic review in Dissertation Chapter 2.</p><p class="venue"><span class="tag">In progress</span></p></div></li>
+          <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">How planners use AI in practice: An ethnographic study <span class="muted">(working title)</span></p><p class="authors">Karki, S. Dissertation Chapter 4.</p><p class="venue"><span class="tag">In progress</span></p></div></li>
+          <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">Benchmarking AI image editors for street redesign with human evaluation and AI-as-a-judge <span class="muted">(working title)</span></p><p class="authors">Compares Qwen, LongCat and FLUX Kontext.</p><p class="venue"><span class="tag">In preparation</span></p></div></li>
+          <li class="pub-item" data-type="review"><span class="year">—</span><div><p class="title">Can AI systems replace parts of the literature review? An agentic AI–based living literature review, with human evaluation <span class="muted">(working title)</span></p><p class="authors">Dissertation Chapter 3.</p><p class="venue"><span class="tag">In preparation</span></p></div></li>
         </ol>
 
         <h3 class="pub-group" data-group="published">Journal articles</h3>
@@ -230,51 +243,127 @@
 
     <!-- Experience + education -->
     <section id="experience" class="section">
-      <div class="container two-col">
+      <div class="container">
+        <div class="two-col">
         <div>
-          <h2>Experience</h2>
+          <h2>Research &amp; work experience</h2>
           <dl class="cv-list">
-            <dt>2022–2024</dt>
-            <dd><strong>Graduate Teaching Assistant</strong>, Department of Geography, Virginia Tech<br /><span>Helped teach Intro GIS, Modeling with GIS, Programming for GIS, and Remote Sensing.</span></dd>
-            <dt>2022–2023</dt>
-            <dd><strong>Graduate Research Assistant</strong>, Virginia Tech<br /><span>Transit network modeling for health-care access (GTFS, r5r); lidar calibration and movement detection; land surface temperature and habitat change analysis in Google Earth Engine for Fish and Wildlife Conservation.</span></dd>
+            <dt>2023</dt>
+            <dd><strong>Graduate Research Assistant</strong>, Virginia Tech<br /><span>Transit accessibility and network modeling for health-care access: GTFS, r5r, R, Pandas and GeoPandas travel-time analysis.</span></dd>
+            <dt>2023</dt>
+            <dd><strong>Graduate Research Assistant</strong>, Virginia Tech<br /><span>Lidar sensor data analysis and object detection: sensor calibration, movement detection, deep learning, bidimensional regression and chamfer-based accuracy metrics.</span></dd>
+            <dt>2022</dt>
+            <dd><strong>Graduate Research Assistant</strong>, Department of Fish and Wildlife Conservation, Virginia Tech<br /><span>Land surface temperature and habitat change analysis in Google Earth Engine, with spatial overlay workflows on high-performance computing.</span></dd>
             <dt>2021</dt>
             <dd><strong>UAV and DGPS Surveyor</strong>, Nepal Electricity Authority<br /><span>Drone surveys, Pix4D processing, orthomosaics, elevation models and ground control.</span></dd>
             <dt>2019–2021</dt>
             <dd><strong>Spatial Database Manager</strong>, GeoNode Nepal<br /><span>Maintained a free, World Bank-funded spatial data repository for Nepal.</span></dd>
-            <dt>Earlier</dt>
-            <dd><strong>Teaching Assistant</strong>, Kathmandu University</dd>
           </dl>
         </div>
         <div>
           <h2>Education</h2>
-          <dl class="cv-list">
+          <dl class="cv-list edu">
             <dt>2024–now</dt>
-            <dd><strong>Ph.D., Geospatial &amp; Environmental Analysis</strong><br /><span>Virginia Tech. Dissertation: how AI enters the planning workflow.</span></dd>
+            <dd><strong>Ph.D., Geospatial &amp; Environmental Analysis</strong>
+              <a class="work-title" href="#research">How Does AI Enter the Planning Workflow?</a>
+              <span>Dissertation · Virginia Tech · Advised by Junghwan Kim and Robert Oliver</span></dd>
             <dt>2025–now</dt>
-            <dd><strong>M.Eng., Computer Science &amp; Applications</strong><br /><span>Virginia Tech, alongside the Ph.D. Project: maritime console.</span></dd>
+            <dd><strong>M.Eng., Computer Science &amp; Applications</strong>
+              <a class="work-title" href="#maritime">Maritime Tasking Console: From SAR Imagery to Satellite Tasking</a>
+              <span>Project · Virginia Tech · Completed alongside the Ph.D.</span></dd>
             <dt>2022–2024</dt>
-            <dd><strong>M.S., Geography</strong><br /><span>Virginia Tech · GPA 4.0 · <a href="https://hdl.handle.net/10919/119239" target="_blank" rel="noopener">Thesis</a></span></dd>
+            <dd><strong>M.S., Geography</strong>
+              <a class="work-title" href="https://hdl.handle.net/10919/119239" target="_blank" rel="noopener">Tracking Human Movement Indoors Using Terrestrial Lidar</a>
+              <span>Thesis · Virginia Tech · GPA 4.0 · Advised by Thomas Pingel and Timothy Baird</span></dd>
             <dt>2014–2018</dt>
-            <dd><strong>B.E., Geomatics Engineering</strong><br /><span>Kathmandu University · GPA 3.84</span></dd>
+            <dd><strong>B.E., Geomatics Engineering</strong>
+              <span>Kathmandu University · GPA 3.84</span></dd>
           </dl>
-
-          <h2 class="space-top">Tools I use</h2>
-          <dl class="skills">
-            <dt>GIS &amp; mapping</dt><dd>ArcGIS Pro, QGIS, ArcGIS Online, Google Earth Engine, Mapbox, Leaflet, OpenLayers, GeoServer</dd>
-            <dt>Code &amp; data</dt><dd>Python (GeoPandas, Pandas, NumPy), R, SQL, PostGIS/PostgreSQL, Apache Spark, Git, AWS</dd>
-            <dt>Sensing</dt><dd>Lidar, remote sensing, Pix4D, Agisoft Metashape, WebODM, eye-tracking</dd>
-            <dt>Methods</dt><dd>Machine learning, visual language models, transit accessibility (GTFS, r5r)</dd>
+        </div>
+      </div>
+        <div class="tools-row">
+          <h2>Tools I use</h2>
+          <dl class="skills skills-grid">
+            <div><dt>GIS &amp; mapping</dt><dd>ArcGIS Pro, QGIS, ArcGIS Online, Google Earth Engine, Mapbox, Leaflet, OpenLayers, GeoServer</dd></div>
+            <div><dt>Code &amp; data</dt><dd>Python (GeoPandas, Pandas, NumPy), R, SQL, PostGIS/PostgreSQL, Apache Spark, Git, AWS</dd></div>
+            <div><dt>Sensing</dt><dd>Lidar, remote sensing, Pix4D, Agisoft Metashape, WebODM, eye-tracking</dd></div>
+            <div><dt>Methods</dt><dd>Machine learning, visual language models, transit accessibility (GTFS, r5r)</dd></div>
           </dl>
         </div>
       </div>
     </section>
 
+    <!-- Teaching -->
+    <section id="teaching" class="section alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Teaching &amp; mentoring</h2>
+        </header>
+        <div class="two-col">
+          <div class="teaching-text">
+            <p>I trained as a geomatics engineer, where you learn in the field by taking your own measurements and fixing your own errors. I teach the same way: students work with real, imperfect data, start by running working code and end by building their own workflows, and learn to check whether an answer can be trusted, including one produced by AI.</p>
+            <p>I currently mentor three student researchers, Preston Davis, Kate Dibbern and Charlotte Dadd, on the living literature review and on testing image-editing models for planning.</p>
+          </div>
+          <div>
+            <ul class="plain-list">
+              <li><strong>Guest lecture</strong>, Geospatial Analysis of Mobility (GEOG 4304/5304), Virginia Tech, 2025</li>
+              <li><strong>Teaching assistant</strong>, Virginia Tech, 2022–2024: Intro to GIS, Modeling with GIS, Programming for GIS, Remote Sensing</li>
+              <li><strong>Field camp leader</strong>, Kathmandu University: multi-week survey camps for about 60 students</li>
+              <li><strong>Summer camp sessions</strong>, Virginia Tech College of Natural Resources and Environment: led the Department of Geography's hands-on sessions for prospective students at the Black College Institute and Youth Conservation Camp, which brought nearly 400 students to the college</li>
+            </ul>
+            <p class="teach-note"><strong>I can teach</strong> GIS, programming for GIS, remote sensing, spatial analysis, GeoAI and urban analytics, and would love to build a course on <em>GeoAI for Human-Centered Cities</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaborators -->
+    <section id="collaborators" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>People I work with</h2>
+          <p>The people I have worked with most closely, across geography, planning, dental public health and medicine.</p>
+        </header>
+        <dl class="collab">
+          <div><dt>Ph.D. advisors</dt><dd>Junghwan Kim, Robert Oliver</dd></div>
+          <div><dt>M.S. advisors</dt><dd>Thomas Pingel, Timothy Baird</dd></div>
+          <div><dt>Health access and transit</dt><dd>Mengxi Zhang, Changzhen Wang, Tegwyn Brickhouse, Marko Vujicic, Kamyar Nasseh</dd></div>
+          <div><dt>Lidar and digital twins</dt><dd>Addison Flack</dd></div>
+          <div><dt>GeoAI and greenery</dt><dd>Kee Moon Jang, Sophiya Gyanwali</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Places -->
+    <section id="places" class="section alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Where I have been</h2>
+          <p>I am a geographer, so of course I keep a map. Since moving from Nepal to the United States, I have tried to see as much of this country as I can, from the Blue Ridge to the national parks out West. Hover over a state or park to see its name.</p>
+        </header>
+        <div id="places-map" class="places-map">
+          <div class="map-bar">
+            <p class="map-title">United States</p>
+            <p class="map-stats"></p>
+          </div>
+          <div class="map-canvas">
+            <div class="map-tip" hidden></div>
+          </div>
+          <div class="map-legend">
+            <div class="legend-us">
+              <span><i class="sw sw-visited"></i>States I have visited</span>
+              <span><i class="tri tri-visited"></i>National parks I have visited</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
-    <section id="contact" class="section alt">
+    <section id="contact" class="section">
       <div class="container narrow contact">
         <h2>Get in touch</h2>
-        <p>I'm always glad to talk about walkability, transit and health access, GeoAI, or lidar, whether you're thinking about a collaboration, a talk, or just have a question about something you read here. Email is the best way to reach me.</p>
+        <p>I am always glad to talk about walkability, transit and health access, GeoAI, or lidar, whether you are thinking about a collaboration, a talk, or just have a question about something you read here. Email is the best way to reach me.</p>
         <p><a class="button" href="mailto:shashankkarki@vt.edu">shashankkarki@vt.edu</a></p>
         <p class="muted">Department of Geography, Virginia Tech · Blacksburg, Virginia</p>
       </div>
@@ -283,11 +372,15 @@
 
   <footer class="site-footer">
     <div class="container footer-wrap">
-      <p>© <span id="year"></span> Shashank Karki</p>
+      <p>© <span id="year"></span> Shashank Karki · Last updated December 6, 2026</p>
       <a href="#top">Back to top</a>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/places-map.js"></script>
 </body>
 </html>

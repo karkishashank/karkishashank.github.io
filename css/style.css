@@ -213,3 +213,110 @@ em { font-style: italic; }
 @media (max-width: 680px) {
   .chapters li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Job-market note */
+.status-note {
+  border-left: 3px solid var(--warm); background: #fff; padding: 12px 16px;
+  border-radius: 0 6px 6px 0; color: var(--ink) !important; margin-top: 1.2rem;
+}
+
+/* Teaching */
+.teaching-text p { color: var(--ink-soft); }
+.teaching-text strong { color: var(--ink); font-weight: 600; }
+.plain-list { padding-left: 1.1rem; margin: .8rem 0 0; color: var(--ink-soft); }
+.plain-list li { margin-bottom: .7rem; }
+.plain-list strong { color: var(--ink); font-weight: 600; }
+.space-top-sm { margin-top: 32px; }
+.new-course { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; color: var(--ink-soft); }
+
+/* Places map */
+.places-map { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 14px; }
+.map-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-bottom: 8px; }
+.map-tabs { display: flex; gap: 6px; }
+.map-tab { background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; font: inherit; font-size: .95rem; color: var(--ink-soft); cursor: pointer; }
+.map-tab:hover { border-color: var(--accent); color: var(--accent); }
+.map-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.map-stats { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+.map-stats strong { color: var(--warm); font-weight: 600; }
+.map-canvas { position: relative; }
+.map-canvas svg { width: 100%; height: auto; display: block; }
+.map-tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: .88rem; line-height: 1.35; padding: 6px 9px; border-radius: 4px; white-space: nowrap; z-index: 2; }
+.map-tip span { color: #c9cfca; }
+
+.state { fill: #ece8de; transition: fill .15s; }
+.state.visited { fill: #a9c6b8; }
+.state:hover { fill: #d9d3c4; }
+.state.visited:hover { fill: #8db3a2; }
+.state-borders { fill: none; stroke: #fff; stroke-width: 1; stroke-linejoin: round; pointer-events: none; }
+.park { fill: none; stroke: #9c9a8f; stroke-width: 1.2; opacity: .8; }
+.park.visited { fill: var(--accent); stroke: #fff; stroke-width: 1.5; opacity: 1; }
+.park:hover { stroke: var(--warm); stroke-width: 2; }
+
+.sea { fill: #f4f6f5; }
+.country { fill: #ece8de; stroke: #fff; stroke-width: 1; }
+.country.india { fill: #e4dfd2; }
+.country.home { fill: #a9c6b8; }
+.place { fill: var(--warm); stroke: #fff; stroke-width: 2; cursor: default; }
+.place:hover { fill: var(--accent); }
+.place-label { font-family: var(--sans); font-size: 15px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+
+.map-legend { margin-top: 10px; font-size: .92rem; color: var(--ink-soft); }
+.map-legend > div[hidden] { display: none; }
+.map-legend > div { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.map-legend i { display: inline-block; vertical-align: -2px; margin-right: 7px; }
+.sw { width: 14px; height: 14px; border-radius: 2px; }
+.sw-visited, .sw-home { background: #a9c6b8; }
+.tri { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; }
+.tri-visited { border-bottom: 13px solid var(--accent); }
+.tri-other { border-bottom: 13px solid #c9c6bb; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--warm); }
+@media (max-width: 680px) { .places-map { padding: 12px; } }
+.route { fill: none; stroke: var(--warm); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.route:hover { opacity: 1; stroke-width: 3.5; }
+.place.via { fill: #fff; stroke: var(--warm); stroke-width: 1.6; }
+.place-label.small { font-size: 12.5px; fill: var(--ink-soft); }
+.dot-via { background: #fff; border: 2px solid var(--warm); width: 10px; height: 10px; }
+.line { width: 20px; height: 3px; background: var(--warm); border-radius: 2px; vertical-align: 3px !important; }
+
+/* ===== December update ===== */
+/* Dissertation chapters with thumbnails */
+.dissertation { grid-template-columns: 1fr; }
+.chapters li { grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
+.chapter-thumb { width: 100%; aspect-ratio: 400 / 260; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; cursor: zoom-in; }
+.chapters .ch { display: block; font-size: .95rem; margin-bottom: 2px; }
+@media (max-width: 680px) { .chapters li { grid-template-columns: 1fr; gap: 10px; } .chapter-thumb { max-width: 360px; } }
+
+/* M.Eng. card uses a screenshot */
+.project.meng img { padding: 6px; }
+
+/* Experience / education / tools */
+.tools-row { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 32px; margin: 1rem 0 0; }
+.skills-grid dt { margin-top: 0; }
+@media (max-width: 860px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .skills-grid { grid-template-columns: 1fr; } }
+
+/* Map labels */
+.map-title { margin: 0; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
+.state-label { font-family: var(--sans); font-size: 11px; font-weight: 600; fill: #9a968a; pointer-events: none; letter-spacing: .03em; }
+.state-label.visited { fill: #2f5246; }
+.leader { stroke: #b8b4a8; stroke-width: .8; fill: none; pointer-events: none; }
+.park-label { font-family: var(--sans); font-size: 12.5px; font-weight: 600; fill: var(--accent); paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+
+/* Justified body text */
+.intro-text p, .section-head p, .dissertation-intro p, .chapters p:not(.links), .project p:not(.links):not(.meta):not(.kicker),
+.teaching-text p, .plain-list li, .new-course, .contact p, .news-list span, .cv-list span, .status-note {
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
+.teach-note { color: var(--ink-soft); margin-top: 14px; text-align: justify; hyphens: auto; }
+.teach-note strong { color: var(--ink); font-weight: 600; }
+.collab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin: 0; }
+.collab dt { font-weight: 600; margin-bottom: 4px; }
+.collab dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 860px) { .collab { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .collab { grid-template-columns: 1fr; } }
+/* Education: work titles */
+.edu dd > strong, .edu dd > .work-title, .edu dd > span { display: block; }
+.work-title { font-family: var(--serif); font-style: italic; font-size: 1.08rem; line-height: 1.35; color: var(--ink); text-decoration: none; margin: 3px 0 2px; }
+a.work-title:hover { color: var(--accent); text-decoration: underline; }
+.edu dd > span { font-size: .93rem; color: var(--muted); text-align: left; }
